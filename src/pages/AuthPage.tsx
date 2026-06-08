@@ -63,8 +63,10 @@ export default function AuthPage() {
           toast.success('Account created! Please check your email to verify.');
         }
       }
-    } catch (err: any) {
-      toast.error(err.message);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Authentication failed';
+      toast.error(message);
+
     } finally {
       setLoading(false);
     }
@@ -73,9 +75,10 @@ export default function AuthPage() {
   const handleGoogleSignIn = async () => {
     try {
       await signInWithOAuth("google");
-    } catch (err: any) {
+    } catch {
       toast.error('Google sign-in failed');
     }
+
   };
 
   const handleResetPassword = async (e: React.FormEvent) => {

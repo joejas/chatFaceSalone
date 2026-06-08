@@ -82,7 +82,8 @@ export default function ChatWindow({ roomId, roomName, onlineUsers, typingUsers,
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'messages', filter: `room_id=eq.${roomId}` },
         async (payload) => {
-          const msg = payload.new as any;
+          const msg = payload.new as Omit<Message, 'profile' | 'reactions' | 'replyMessage'>;
+
           const { data: profile } = await supabase
             .from('profiles')
             .select('username, avatar_url')
@@ -110,7 +111,8 @@ export default function ChatWindow({ roomId, roomName, onlineUsers, typingUsers,
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'messages', filter: `room_id=eq.${roomId}` },
         (payload) => {
-          const updated = payload.new as any;
+          const updated = payload.new as Pick<Message, 'id' | 'content' | 'is_edited'>;
+
           setMessages((prev) => prev.map((m) => m.id === updated.id ? { ...m, content: updated.content, is_edited: updated.is_edited } : m));
         }
       )
@@ -118,7 +120,8 @@ export default function ChatWindow({ roomId, roomName, onlineUsers, typingUsers,
         'postgres_changes',
         { event: 'DELETE', schema: 'public', table: 'messages' },
         (payload) => {
-          const deleted = payload.old as any;
+          const deleted = payload.old as Pick<Message, 'id'>;
+
           setMessages((prev) => prev.filter((m) => m.id !== deleted.id));
         }
       )

@@ -1,17 +1,27 @@
-# TODO - Email confirmation fix
+# TODO - Fix repo errors/lint
 
-## Step 1: Investigate current behavior
-- Inspect Supabase auth/SMTP settings usage.
-- Identify whether the wrong destination is due to email signup vs phone signup.
+## Lint errors to fix (from `npm run lint`)
 
-## Step 2: Update frontend sign-up logic
-- Ensure email signup uses the real typed email.
-- Ensure phone signup does not route email confirmation to a fabricated email unless intended.
+### 1) Remove `require()` from tailwind config
+- File: `tailwind.config.ts`
+- Error: `@typescript-eslint/no-require-imports`
 
-## Step 3: Add/confirm confirmation email redirect
-- Ensure `emailRedirectTo` points to the correct route (e.g. `/auth/callback`).
+### 2) Remove `any` and `no-empty` blocks
+Fix `@typescript-eslint/no-explicit-any` and `no-empty` in:
+- `src/hooks/usePresence.ts`
+- `src/hooks/useWebRTCCall.ts`
+- `src/pages/AuthPage.tsx`
+- `src/components/ChatWindow.tsx`
+- `src/components/ConversationList.tsx`
+- `src/components/DirectChatWindow.tsx`
+- `src/components/IncomingCallListener.tsx`
+- `src/components/RoomsTab.tsx`
+- `src/components/SettingsPage.tsx`
 
-## Step 4: Test end-to-end
-- Email signup: verify confirmation arrives.
-- Phone signup: verify intended OTP/email flow.
+### 3) Fix `@typescript-eslint/no-empty-object-type` in UI components
+- `src/components/ui/command.tsx`
+- `src/components/ui/textarea.tsx`
+
+## 4) Optional: warnings cleanup (react-hooks/exhaustive-deps, react-refresh)
+- Don’t block build, but can tidy later.
 

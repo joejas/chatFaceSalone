@@ -31,9 +31,12 @@ export function usePresence(roomId: string | null) {
         const typing = new Map<string, string>();
         Object.entries(state).forEach(([userId, presences]) => {
           online.add(userId);
-          const p = presences as any[];
-          if (p.length > 0 && p[0].typing) {
-            typing.set(userId, p[0].username || 'Someone');
+          const p = Array.isArray(presences) ? presences : [];
+
+          const first = p[0] as { typing?: boolean; username?: string } | undefined;
+          if (first?.typing) {
+            typing.set(userId, first.username || 'Someone');
+
           }
         });
         setPresence({ onlineUsers: online, typingUsers: typing });
