@@ -8,7 +8,7 @@ interface AuthContextType {
   loading: boolean;
   signUp: (email: string, password: string, username: string, phone?: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
-  signInWithOAuth: (provider: "google" | "apple" | "microsoft") => Promise<void>;
+  signInWithOAuth: (provider: "google" | "apple") => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -41,7 +41,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password,
       options: {
         data: { username, phone: phone || undefined },
-        emailRedirectTo: window.location.origin,
+        // Supabase will redirect here after email confirmation
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
     });
     if (error) throw error;
@@ -52,11 +53,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) throw error;
   };
 
-  const signInWithOAuth = async (provider: "google" | "apple" | "microsoft") => {
+  const signInWithOAuth = async (provider: "google" | "apple") => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: window.location.origin,
+        redirectTo: `${window.location.origin}/auth/callback`,
       },
     });
     if (error) throw error;
